@@ -31,3 +31,47 @@ Program mengubah input menjadi huruf kecil menggunakan toLowerCase(), sehingga k
 
 h. Pencarian dengan Tombol Enter
 Selain menggunakan tombol Cari, pengguna juga dapat menekan tombol Enter pada keyboard untuk menjalankan pencarian.
+
+2. Tampilan Aplikasi
+
+Aplikasi memiliki tampilan sederhana dengan beberapa komponen, yaitu:
+Judul aplikasi "KAMUS MINI".
+Kolom input untuk memasukkan kosakata.
+Tombol Cari untuk menjalankan pencarian.
+Label hasil untuk menampilkan terjemahan.
+Dialog peringatan untuk menampilkan pesan kesalahan.
+
+3. Penerapan Materi Java
+
+Dalam aplikasi ini terdapat beberapa konsep pemrograman Java yang diterapkan:
+Komponen
+Kegunaan
+
+HashMap
+Menyimpan pasangan kosakata dan arti
+
+put()
+Menambahkan data ke kamus
+
+get()
+Mencari arti kata
+
+JFrame
+Membuat jendela aplikasi
+
+JTextField
+Menerima input pengguna
+
+JButton
+Menjalankan pencarian
+
+JLabel
+Menampilkan informasi dan hasil
+
+try-catch
+Menangani kesalahan atau Exception
+
+JOptionPane
+Menampilkan pesan peringatan
+
+
