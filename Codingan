@@ -1,0 +1,374 @@
+//Bagian Meiliawati
+import javax.swing.*;
+import java.awt.*;
+import java.util.HashMap;
+
+public class KamusMini extends JFrame {
+
+    private HashMap<String, String> kamus;
+    private JTextField inputKata;
+    private JLabel hasil;
+
+    public KamusMini() {
+        kamus = new HashMap<>();
+
+        isiKamus();
+
+        setTitle("Kamus Mini Inggris - Indonesia");
+        setSize(500, 350);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(null);
+        panel.setBackground(new Color(230, 240, 250));
+
+        JLabel judul = new JLabel("KAMUS MINI");
+        judul.setFont(new Font("Arial", Font.BOLD, 25));
+        judul.setBounds(150, 25, 250, 40);
+        panel.add(judul);
+
+        JLabel petunjuk = new JLabel("Masukkan kata Bahasa Inggris:");
+        petunjuk.setBounds(70, 90, 300, 25);
+        panel.add(petunjuk);
+
+        inputKata = new JTextField();
+        inputKata.setBounds(70, 120, 350, 35);
+        panel.add(inputKata);
+
+        JButton tombolCari = new JButton("Cari");
+        tombolCari.setBounds(180, 170, 120, 35);
+        panel.add(tombolCari);
+
+        hasil = new JLabel("Terjemahan akan muncul di sini");
+        hasil.setBounds(50, 230, 400, 30);
+        hasil.setHorizontalAlignment(SwingConstants.CENTER);
+        hasil.setFont(new Font("Arial", Font.BOLD, 16));
+        panel.add(hasil);
+
+        tombolCari.addActionListener(e -> cariKata());
+        inputKata.addActionListener(e -> cariKata());
+
+        add(panel);
+        setVisible(true);
+    }
+
+    // Memasukkan 250 kosakata
+    private void isiKamus() {
+        String[] data = {
+                "apple:apel",
+                "banana:pisang",
+                "orange:jeruk",
+                "grape:anggur",
+                "mango:mangga",
+                "water:air",
+                "milk:susu",
+                "bread:roti",
+                "rice:nasi",
+                "egg:telur",
+                "meat:daging",
+                "fish:ikan",
+                "chicken:ayam",
+                "sugar:gula",
+                "salt:garam",
+                "pepper:lada",
+                "cheese:keju",
+                "butter:mentega",
+                "honey:madu",
+                "coffee:kopi",
+                "tea:teh",
+                "juice:jus",
+                "cake:kue",
+                "candy:permen",
+                "soup:sup",
+
+                "book:buku",
+                "pen:pulpen",
+                "pencil:pensil",
+                "paper:kertas",
+                "notebook:buku catatan",
+                "bag:tas",
+                "table:meja",
+                "chair:kursi",
+                "door:pintu",
+                "window:jendela",
+                "bed:tempat tidur",
+                "pillow:bantal",
+                "blanket:selimut",
+                "lamp:lampu",
+                "clock:jam",
+                "watch:jam tangan",
+                "phone:telepon",
+                "computer:komputer",
+                "keyboard:papan ketik",
+                "mouse:tetikus",
+                "camera:kamera",
+                "television:televisi",
+                "radio:radio",
+                "mirror:cermin",
+                "key:kunci",
+
+                "house:rumah",
+                "school:sekolah",
+                "hospital:rumah sakit",
+                "market:pasar",
+                "store:toko",
+                "office:kantor",
+                "library:perpustakaan",
+                "park:taman",
+                "beach:pantai",
+                "mountain:gunung",
+                "river:sungai",
+                "lake:danau",
+                "road:jalan",
+                "street:jalan",
+                "bridge:jembatan",
+                "station:stasiun",
+                "airport:bandara",
+                "hotel:hotel",
+                "restaurant:restoran",
+                "kitchen:dapur",
+                "bathroom:kamar mandi",
+                "bedroom:kamar tidur",
+                "garden:kebun",
+                "church:gereja",
+                "mosque:masjid",
+
+                "mother:ibu",
+                "father:ayah",
+                "parent:orang tua",
+                "son:anak laki-laki",
+                "daughter:anak perempuan",
+                "brother:saudara laki-laki",
+                "sister:saudara perempuan",
+                "grandmother:nenek",
+                "grandfather:kakek",
+                "uncle:paman",
+                "aunt:bibi",
+                "cousin:sepupu",
+                "family:keluarga",
+                "friend:teman",
+                "neighbor:tetangga",
+                "teacher:guru",
+                "student:siswa",
+                "doctor:dokter",
+                "nurse:perawat",
+                "farmer:petani",
+                "driver:sopir",
+                "police:polisi",
+                "worker:pekerja",
+                "artist:seniman",
+                "singer:penyanyi",
+
+                "cat:kucing",
+                "dog:anjing",
+                "bird:burung",
+                "horse:kuda",
+                "cow:sapi",
+                "goat:kambing",
+                "sheep:domba",
+                "pig:babi",
+                "duck:bebek",
+                "rabbit:kelinci",
+                "rat:tikus",
+                "elephant:gajah",
+                "lion:singa",
+                "tiger:harimau",
+                "monkey:monyet",
+                "snake:ular",
+                "frog:katak",
+                "turtle:kura-kura",
+                "butterfly:kupu-kupu",
+                "bee:lebah",
+                "ant:semut",
+                "spider:laba-laba",
+                "shark:hiu",
+                "whale:paus",
+                "dolphin:lumba-lumba",
+
+                "sun:matahari",
+                "moon:bulan",
+                "star:bintang",
+                "sky:langit",
+                "cloud:awan",
+                "rain:hujan",
+                "wind:angin",
+                "storm:badai",
+                "snow:salju",
+                "fire:api",
+                "earth:bumi",
+                "stone:batu",
+                "sand:pasir",
+                "tree:pohon",
+                "flower:bunga",
+                "leaf:daun",
+                "grass:rumput",
+                "forest:hutan",
+                "desert:gurun",
+                "ocean:samudra",
+                "sea:laut",
+                "island:pulau",
+                "waterfall:air terjun",
+                "rainbow:pelangi",
+                "weather:cuaca",
+
+                "morning:pagi",
+                "afternoon:siang",
+                "evening:sore",
+                "night:malam",
+                "today:hari ini",
+                "tomorrow:besok",
+                "yesterday:kemarin",
+                "day:hari",
+                "week:minggu",
+                "month:bulan",
+                "year:tahun",
+                "hour:jam",
+                "minute:menit",
+                "second:detik",
+                "time:waktu",
+                "Monday:Senin",
+                "Tuesday:Selasa",
+                "Wednesday:Rabu",
+                "Thursday:Kamis",
+                "Friday:Jumat",
+                "Saturday:Sabtu",
+                "Sunday:Minggu",
+                "January:Januari",
+                "February:Februari",
+                "December:Desember",
+
+                "big:besar",
+                "small:kecil",
+                "long:panjang",
+                "short:pendek",
+                "tall:tinggi",
+                "low:rendah",
+                "wide:lebar",
+                "narrow:sempit",
+                "beautiful:cantik",
+                "handsome:tampan",
+                "good:baik",
+                "bad:buruk",
+                "happy:bahagia",
+                "sad:sedih",
+                "angry:marah",
+                "afraid:takut",
+                "brave:berani",
+                "smart:pintar",
+                "clever:cerdas",
+                "kind:baik hati",
+                "polite:sopan",
+                "friendly:ramah",
+                "strong:kuat",
+                "weak:lemah",
+                "healthy:sehat",
+
+                "read:membaca",
+                "write:menulis",
+                "speak:berbicara",
+                "listen:mendengarkan",
+                "eat:makan",
+                "drink:minum",
+                "sleep:tidur",
+                "wake up:bangun",
+                "walk:berjalan",
+                "run:berlari",
+                "jump:melompat",
+                "sit:duduk",
+                "stand:berdiri",
+                "study:belajar",
+                "work:bekerja",
+                "play:bermain",
+                "sing:menyanyi",
+                "dance:menari",
+                "cook:memasak",
+                "clean:membersihkan",
+                "wash:mencuci",
+                "open:membuka",
+                "close:menutup",
+                "buy:membeli",
+                "sell:menjual",
+
+                "schoolbag:tas sekolah",
+                "classroom:ruang kelas",
+                "lesson:pelajaran",
+                "subject:mata pelajaran",
+                "exam:ujian",
+                "question:pertanyaan",
+                "answer:jawaban",
+                "homework:pekerjaan rumah",
+                "dictionary:kamus",
+                "language:bahasa",
+                "English:bahasa Inggris",
+                "Indonesian:bahasa Indonesia",
+                "country:negara",
+                "city:kota",
+                "village:desa",
+                "map:peta",
+                "ticket:tiket",
+                "train:kereta",
+                "bus:bus",
+                "car:mobil",
+                "bicycle:sepeda",
+                "motorcycle:sepeda motor",
+                "ship:kapal",
+                "airplane:pesawat",
+                "journey:perjalanan"
+        };
+
+        for (String item : data) {
+            String[] bagian = item.split(":", 2);
+            kamus.put(
+                    bagian[0].trim().toLowerCase(),
+                    bagian[1].trim()
+            );
+        }
+    }
+
+//Bagian Sabrina Kartika Arum
+    // Fungsi pencarian kata
+    private void cariKata() {
+        try {
+            String kata = inputKata.getText().trim().toLowerCase();
+
+            if (kata.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "Masukkan kata terlebih dahulu!"
+                );
+            }
+
+            String arti = kamus.get(kata);
+
+            if (arti == null) {
+                throw new Exception(
+                        "Kata tidak ada di kamus!"
+                );
+            }
+
+            hasil.setText(kata + " = " + arti);
+
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            hasil.setText("Belum ada hasil");
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            hasil.setText("Kata tidak ditemukan");
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new KamusMini());
+    }
+}
